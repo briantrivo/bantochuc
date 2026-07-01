@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đọc Thử: 1 Ngày, 1 Trang Bán Hàng</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%23100e0c'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Arial' font-weight='900' fill='%23d9a94a' text-anchor='middle'%3E1%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="cover-screen" class="screen">
+  <div class="cover">
+    <p class="cover-kicker">START 01</p>
+    <h1 class="cover-title">1 NGÀY<br>1 TRANG<br>BÁN HÀNG</h1>
+    <div class="cover-rule"></div>
+    <p class="cover-subtitle">AI × LANDING PAGE</p>
+    <p class="cover-tagline">Để ý tưởng của bạn có một nơi để bán — <strong>ngay hôm nay</strong></p>
+    <p class="cover-author">ĐƯỢC VIẾT BỞI <strong>ĐÀO QUỐC THÁI</strong></p>
+    <button id="start-reading" class="cover-cta">Đọc thử miễn phí</button>
+  </div>
+</div>
+
+<div id="reader-screen" class="screen" hidden>
+  <div class="reader-topbar">
+    <a id="home-btn" class="pill-btn" href="ban-hang.html">← Trang chủ</a>
+    <div class="topbar-right">
+      <a id="buy-cta" class="pill-btn buy-cta" href="ban-hang.html#mua">Mua bản đầy đủ</a>
+      <button id="fullscreen-btn" class="icon-btn" title="Toàn màn hình" aria-label="Toàn màn hình">⛶</button>
+    </div>
+  </div>
+
+  <div class="book-wrap">
+    <button id="prev-btn" class="arrow-btn" aria-label="Trang trước">‹</button>
+
+    <div class="book" id="book">
+      <div class="spread" id="spread">
+        <div class="leaf left-page" id="left-page"></div>
+        <div class="spine"></div>
+        <div class="leaf right-page" id="right-page"></div>
+      </div>
+    </div>
+
+    <button id="next-btn" class="arrow-btn" aria-label="Trang sau">›</button>
+  </div>
+
+  <div class="reader-bottombar">
+    <button id="restart-btn" class="icon-btn" title="Về đầu sách" aria-label="Về đầu sách">⏮</button>
+    <input type="range" id="progress-slider" min="0" max="0" value="0">
+    <span id="page-label">Bìa</span>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
