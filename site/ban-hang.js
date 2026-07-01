@@ -16,7 +16,7 @@ function showError(message) {
 
 async function pollOrderStatus(orderCode) {
   try {
-    const res = await fetch(`/.netlify/functions/check-order?code=${encodeURIComponent(orderCode)}`);
+    const res = await fetch(`/api/check-order?code=${encodeURIComponent(orderCode)}`);
     if (!res.ok) return;
     const data = await res.json();
     if (data.status === 'paid') {
@@ -38,7 +38,7 @@ orderForm.addEventListener('submit', async (e) => {
   submitBtn.textContent = 'Đang tạo mã QR...';
 
   try {
-    const res = await fetch('/.netlify/functions/create-order', {
+    const res = await fetch('/api/create-order', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email }),

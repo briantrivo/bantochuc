@@ -78,21 +78,31 @@
       </div>
     </div>
 
-    <div class="payment-panel">
+    <div id="order-form-panel" class="payment-panel">
+      <div class="payment-info" style="flex:1;">
+        <p class="payment-step">Nhập email để nhận sách — hệ thống sẽ tự động gửi file PDF ngay khi nhận được thanh toán, không cần chờ.</p>
+        <form id="order-form" class="order-form">
+          <input type="email" id="order-email" placeholder="email-cua-ban@gmail.com" required>
+          <button type="submit" class="btn-primary">Tạo mã QR thanh toán</button>
+        </form>
+        <p id="order-error" class="order-error" hidden></p>
+      </div>
+    </div>
+
+    <div id="order-qr-panel" class="payment-panel" hidden>
       <div class="payment-qr">
-        <img src="qr-thanh-toan.png" alt="Mã QR chuyển khoản ACB" width="220" height="220">
+        <img id="order-qr-img" src="" alt="Mã QR chuyển khoản ACB" width="220" height="220">
       </div>
       <div class="payment-info">
-        <p class="payment-step"><strong>1.</strong> Mở app ngân hàng bất kỳ, quét mã QR bên cạnh — số tiền 149.000đ đã tự động điền sẵn.</p>
-        <p class="payment-step"><strong>2.</strong> Không quét được thì chuyển khoản thủ công theo thông tin dưới đây:</p>
+        <p class="payment-step"><strong>1.</strong> Mở app ngân hàng bất kỳ, quét mã QR bên cạnh — số tiền 149.000đ và nội dung chuyển khoản đã tự động điền sẵn.</p>
+        <p class="payment-step"><strong>2.</strong> Không quét được thì chuyển khoản thủ công theo thông tin dưới đây — <u>giữ đúng nội dung chuyển khoản</u> để hệ thống nhận diện đơn hàng của bạn:</p>
         <ul class="bank-details">
           <li><span>Ngân hàng</span><strong>ACB (Á Châu)</strong></li>
           <li><span>Số tài khoản</span><strong>49682677</strong></li>
           <li><span>Chủ tài khoản</span><strong>VO QUOC TRI</strong></li>
-          <li><span>Nội dung CK</span><strong>1 NGAY 1 TRANG BAN HANG</strong></li>
+          <li><span>Nội dung CK</span><strong id="order-code-label">—</strong></li>
         </ul>
-        <p class="payment-step"><strong>3.</strong> Sau khi chuyển khoản, bấm nút dưới đây và gửi kèm ảnh biên lai + email nhận sách.</p>
-        <a class="btn-primary" href="mailto:daoquocthai95@gmail.com?subject=Da%20chuyen%20khoan%20-%201%20Ngay%201%20Trang%20Ban%20Hang&body=T%C3%B4i%20%C4%91%C3%A3%20chuy%E1%BB%83n%20kho%E1%BA%A3n%20149.000%C4%91%20mua%20s%C3%A1ch%20%221%20Ng%C3%A0y%2C%201%20Trang%20B%C3%A1n%20H%C3%A0ng%22.%20%C4%90%C3%ADnh%20k%C3%A8m%20%E1%BA%A3nh%20bi%C3%AAn%20lai%20v%C3%A0%20email%20nh%E1%BA%ADn%20s%C3%A1ch%20c%E1%BB%A7a%20t%C3%B4i%20%E1%BB%9F%20%C4%91%C3%A2y.">Tôi đã chuyển khoản — gửi biên lai</a>
+        <p id="order-status" class="order-status">⏳ Đang chờ thanh toán... trang sẽ tự cập nhật khi nhận được tiền.</p>
       </div>
     </div>
 
@@ -146,5 +156,6 @@
   <p>Liên hệ: <a href="mailto:daoquocthai95@gmail.com">daoquocthai95@gmail.com</a></p>
 </footer>
 
+<script src="ban-hang.js"></script>
 </body>
 </html>
